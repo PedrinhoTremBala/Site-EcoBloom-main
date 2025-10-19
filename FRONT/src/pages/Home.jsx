@@ -30,8 +30,18 @@ export default function Home() {
   useEffect(() => {
     const fetchProdutos = async () => {
       try {
-        const response = await api.get('/products')
-        setProdutos(response.data)
+        // Dados mock temporários até o backend estar funcionando
+        const mockData = [
+          { id: 1, nome: "Shampoo Natural", descricao: "Shampoo 100% natural para todos os tipos de cabelo", preco: 29.90, imagem: "/img/shampoo.jpg", categoria: "Cabelo" },
+          { id: 2, nome: "Sabonete Artesanal", descricao: "Sabonete artesanal com óleos essenciais", preco: 15.90, imagem: "/img/sabonete.jpg", categoria: "Corpo" },
+          { id: 3, nome: "Creme Hidratante", descricao: "Creme hidratante natural para pele seca", preco: 35.90, imagem: "/img/creme.jpg", categoria: "Rosto" },
+          { id: 4, nome: "Protetor Solar", descricao: "Protetor solar natural FPS 60", preco: 45.90, imagem: "/img/solar.jpg", categoria: "Rosto" },
+          { id: 5, nome: "Desodorante Natural", descricao: "Desodorante sem alumínio", preco: 22.90, imagem: "/img/desodorante.jpg", categoria: "Corpo" },
+          { id: 6, nome: "Óleo de Coco", descricao: "Óleo de coco puro para cabelo e pele", preco: 28.90, imagem: "/img/coco.jpg", categoria: "Multiuso" },
+          { id: 7, nome: "Máscara Facial", descricao: "Máscara facial purificante", preco: 32.90, imagem: "/img/mascara.jpg", categoria: "Rosto" },
+          { id: 8, nome: "Batom Natural", descricao: "Batom com ingredientes naturais", preco: 25.90, imagem: "/img/batom.jpg", categoria: "Maquiagem" }
+        ]
+        setProdutos(mockData)
       } catch (err) {
         console.error('Erro ao carregar produtos:', err)
         setError('Erro ao carregar produtos')

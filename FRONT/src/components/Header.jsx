@@ -94,8 +94,6 @@ export default function Header() {
             <li><a href="#mais">10% De Desconto</a></li>
             <li><a href="#novos">Novos Produtos</a></li>
             <li><a href="#perguntas">Perguntas</a></li>
-            <li><a href="#nos">Sobre Nós</a></li>
-            <li><a href="#rod">Outros</a></li>
           </ul>
         </div>
       </nav>

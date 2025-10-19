@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
-import Header from '../components/Header';
+import HeaderSimple from '../components/HeaderSimple';
 import './Favoritos.css';
 
 export default function Favoritos() {
@@ -18,7 +18,7 @@ export default function Favoritos() {
 
   return (
     <div className="favoritos-page">
-      <Header />
+      <HeaderSimple />
 
       <main className="favorites-container container">
         <header className="page-header">

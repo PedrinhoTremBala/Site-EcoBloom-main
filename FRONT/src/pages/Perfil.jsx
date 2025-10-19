@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { usuarioApi } from '../lib/api';
+import HeaderSimple from '../components/HeaderSimple';
 import './Login.css';
 
 export default function Perfil() {
@@ -67,8 +68,10 @@ export default function Perfil() {
   if (!user) return null;
 
   return (
-    <div className="login-page">
-      <main className="login-container">
+    <div className="perfil-page">
+      <HeaderSimple />
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: 'calc(100vh - 120px)', padding: '20px' }}>
+        <main className="login-container">
         <h1>Meu Perfil</h1>
         <form onSubmit={handleUpdate}>
           <label className="input-label">
@@ -126,7 +129,8 @@ export default function Perfil() {
         >
           Deletar Conta
         </button>
-      </main>
+        </main>
+      </div>
     </div>
   );
 }

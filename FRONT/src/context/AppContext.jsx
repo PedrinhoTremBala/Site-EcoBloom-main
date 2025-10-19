@@ -27,18 +27,18 @@ function appReducer(state, action) {
       return { ...state, carrinho: action.payload };
 
     case 'ADD_TO_CART':
-      const existingItem = state.carrinho.find(item => item.nome === action.payload.nome);
+      const existingItem = state.carrinho.find(item => item.produto.id === action.payload.produto.id);
       if (existingItem) {
         return {
           ...state,
           carrinho: state.carrinho.map(item =>
-            item.nome === action.payload.nome
+            item.produto.id === action.payload.produto.id
               ? { ...item, quantidade: item.quantidade + 1 }
               : item
           )
         };
       }
-      return { ...state, carrinho: [...state.carrinho, { ...action.payload, quantidade: 1 }] };
+      return { ...state, carrinho: [...state.carrinho, action.payload] };
 
     case 'REMOVE_FROM_CART':
       return { ...state, carrinho: state.carrinho.filter(item => item.produto?.id !== action.payload) };

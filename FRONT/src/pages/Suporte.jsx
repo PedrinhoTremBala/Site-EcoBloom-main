@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import Header from '../components/Header';
+import HeaderSimple from '../components/HeaderSimple';
 import './Suporte.css';
 
 export default function Suporte() {
@@ -26,7 +26,7 @@ export default function Suporte() {
 
   return (
     <div className="suporte-page">
-      <Header />
+      <HeaderSimple />
       
       <div className="container">
         <header className="page-header">

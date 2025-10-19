@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
+import HeaderSimple from '../components/HeaderSimple';
 import './Pagamento.css';
 
 export default function Pagamento() {
@@ -75,22 +76,16 @@ const calcularParcela = (parcelas) => {
 
   return (
     <div className="pagamento-page">
-      <header className="header">
-        <div className="container header-inner">
-          <Link to="/" className="brand-link">
-            <img src="/img/logo1.png" alt="EcoBloom" className="brand-logo" />
-            <div className="brand-text">
-              <h1>EcoBloom</h1>
-              <small>Produtos naturais & sustentáveis</small>
-            </div>
-          </Link>
+      <HeaderSimple />
+      <div className="checkout-steps-container">
+        <div className="container">
           <div className="checkout-steps">
             <span className="step completed">Carrinho</span>
             <span className="step active">Pagamento</span>
             <span className="step">Confirmação</span>
           </div>
         </div>
-      </header>
+      </div>
 
       <main className="pagamento-container container">
         <div className="pagamento-grid">
@@ -305,8 +300,8 @@ const calcularParcela = (parcelas) => {
           <div className="resumo-pedido">
             <h3>Resumo do Pedido</h3>
             <div className="itens-resumo">
-              {carrinho.map((item, index) => (
-                <div key={index} className="item-resumo">
+              {carrinho.map((item) => (
+                <div key={item.produto.id} className="item-resumo">
                   <img src={item.produto?.imagem} alt={item.produto?.nome} />
                   <div className="item-info">
                     <h4>{item.produto?.nome}</h4>

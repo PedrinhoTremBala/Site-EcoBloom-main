@@ -1,30 +1,18 @@
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
 import { useEffect, useState } from 'react'
+import HeaderSimple from '../components/HeaderSimple'
 import './Carrinho.css'
 
 export default function Carrinho() {
-  const { carrinho, removeFromCart, loadUserCart } = useApp()
+  const { carrinho, removeFromCart } = useApp()
   const navigate = useNavigate()
   const location = useLocation()
   const [carregando, setCarregando] = useState(true)
 
   useEffect(() => {
-    const carregarCarrinho = async () => {
-      setCarregando(true)
-      const userId = localStorage.getItem('userId')
-      const token = localStorage.getItem('authToken')
-
-      if (userId && token) {
-        await loadUserCart(userId, token)
-      }
-
-      setCarregando(false)
-    }
-
-    carregarCarrinho()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [location.key])
+    setCarregando(false)
+  }, [])
 
   const calcularTotal = () => {
     return carrinho
@@ -50,17 +38,7 @@ export default function Carrinho() {
 
   return (
     <div className="carrinho-page">
-      <header className="header">
-        <div className="container header-inner">
-          <Link to="/" className="brand-link">
-            <img src="/img/logo1.png" alt="EcoBloom" className="brand-logo" />
-            <div className="brand-text">
-              <h1>EcoBloom</h1>
-              <small>Produtos naturais & sustentáveis</small>
-            </div>
-          </Link>
-        </div>
-      </header>
+      <HeaderSimple />
 
       <main className="cart-container container">
         <header className="page-header">
@@ -77,8 +55,8 @@ export default function Carrinho() {
         ) : (
           <>
             <div className="cart-items">
-              {carrinho.map((item, index) => (
-                <div key={index} className="cart-item">
+              {carrinho.map((item) => (
+                <div key={item.produto.id} className="cart-item">
                   <img src={item.produto.imagem} alt={item.produto.nome} />
                   <div className="item-info">
                     <h4>{item.produto.nome}</h4>
